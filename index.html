@@ -21,11 +21,10 @@
 </section>
 <section class="box">
 <div class="hours">
-<div role="radiogroup" aria-label="서있는 시간"><h2>Standing hours<span>서있는 시간</span></h2><label class="ck"><input type="radio" name="standing" value="3H">3H</label><label class="ck"><input type="radio" name="standing" value="5H">5H</label><label class="ck"><input type="radio" name="standing" value="7H">7H</label></div>
-<div role="radiogroup" aria-label="앉아있는 시간"><h2>Time to sit down<span>앉아있는 시간</span></h2><label class="ck"><input type="radio" name="sitting" value="3H">3H</label><label class="ck"><input type="radio" name="sitting" value="5H">5H</label><label class="ck"><input type="radio" name="sitting" value="7H">7H</label></div>
-<div role="radiogroup" aria-label="수면시간"><h2>Sleeping hours<span>수면시간</span></h2><label class="ck"><input type="radio" name="sleeping" value="5H">5H</label><label class="ck"><input type="radio" name="sleeping" value="7H">7H</label><label class="ck"><input type="radio" name="sleeping" value="9H">9H</label></div>
+<div><label for="standing"><b>Standing hours</b>서있는 시간</label><select id="standing" name="standing"><option value="">선택</option><option>1시간</option><option>2시간</option><option>3시간</option><option>4시간</option><option>5시간</option><option>6시간</option><option>7시간</option><option>8시간</option><option>9시간</option><option>10시간</option><option>11시간</option><option>12시간</option></select></div>
+<div><label for="sitting"><b>Time to sit down</b>앉아있는 시간</label><select id="sitting" name="sitting"><option value="">선택</option><option>1시간</option><option>2시간</option><option>3시간</option><option>4시간</option><option>5시간</option><option>6시간</option><option>7시간</option><option>8시간</option><option>9시간</option><option>10시간</option><option>11시간</option><option>12시간</option></select></div>
+<div><label for="sleeping"><b>Sleeping hours</b>수면시간</label><select id="sleeping" name="sleeping"><option value="">선택</option><option>1시간</option><option>2시간</option><option>3시간</option><option>4시간</option><option>5시간</option><option>6시간</option><option>7시간</option><option>8시간</option><option>9시간</option><option>10시간</option><option>11시간</option><option>12시간</option></select></div>
 </div>
-<div class="opts meal" role="group" aria-label="식사"><b>Day intake 식사</b><label class="ck"><input type="checkbox" name="meals" value="Breakfast">Breakfast</label><label class="ck"><input type="checkbox" name="meals" value="Lunch">Lunch</label><label class="ck"><input type="checkbox" name="meals" value="Dinner">Dinner</label><label class="ck"><input type="checkbox" name="meals" value="Late-night meal">Late-night meal</label></div>
 </section>
 <div class="cols">
 <div>
@@ -56,7 +55,7 @@
 <div class="opts" role="group" aria-label="분만 방법"><label class="ck"><input type="checkbox" name="delivery" value="자연분만">자연분만</label><label class="ck"><input type="checkbox" name="delivery" value="제왕절개">제왕절개</label></div>
 </div></fieldset>
 <div class="agrees"><section class="agree" data-f="agree"><h3>[필수] 개인정보 수집·이용 동의</h3>
-<dl><dt>수집하는 곳</dt><dd>코코필라테스</dd><dt>목적</dt><dd>회원 상담 및 관리, 필라테스 프로그램 구성</dd><dt>항목</dt><dd>성명, 성별, 생년월일, 연락처, 생활 시간(서있는·앉아있는·수면), 식사, 운동 경험, 운동 목적, 방문 경로, 상담일, 상담강사</dd><dt>보유 기간</dt><dd class="key">마지막 이용일부터 1년까지 보관 후 파기 (삭제를 요청하시면 바로 파기)</dd></dl>
+<dl><dt>수집하는 곳</dt><dd>코코필라테스</dd><dt>목적</dt><dd>회원 상담 및 관리, 필라테스 프로그램 구성</dd><dt>항목</dt><dd>성명, 성별, 생년월일, 연락처, 생활 시간(서있는·앉아있는·수면), 운동 경험, 운동 목적, 방문 경로, 상담일, 상담강사</dd><dt>보유 기간</dt><dd class="key">마지막 이용일부터 1년까지 보관 후 파기 (삭제를 요청하시면 바로 파기)</dd></dl>
 <p>동의를 거부할 수 있습니다. 다만 거부하시면 상담 서류를 등록할 수 없습니다.</p>
 <label class="ck"><input type="checkbox" name="agree" value="동의">위 내용에 동의합니다</label></section>
 <section class="agree" data-f="agreeHealth" role="radiogroup" aria-label="건강정보 동의"><h3>[선택] 민감정보(건강정보) 수집·이용 동의</h3>

@@ -11,14 +11,14 @@ function pick(d, k, options) { return d[k] is list && d[k].size() <= options.siz
 function noHealth(d) { return d.height == '' && d.weight == '' && d.muscle == '' && d.fat == '' && d.pregnancy == '' && d.pregnancyMonths == '' && d.cycle == '' && d.cramps == '' && d.birthExp == '' && d.birthMonths == '' && d.delivery.size() == 0 && !('통증완화' in d.goals); }
 // 서류 전체 형식 검사
 function valid(d) {
-return d.keys().hasOnly(['name','gender','birth','phone','standing','sitting','sleeping','meals','exercise','exerciseType','exercisePeriod','goals','height','weight','muscle','fat','route','pregnancy','pregnancyMonths','cycle','cramps','birthExp','birthMonths','delivery','consultDate','teacher','agree','agreeHealth','agreeVersion','createdAt'])
+return d.keys().hasOnly(['name','gender','birth','phone','standing','sitting','sleeping','exercise','exerciseType','exercisePeriod','goals','height','weight','muscle','fat','route','pregnancy','pregnancyMonths','cycle','cramps','birthExp','birthMonths','delivery','consultDate','teacher','agree','agreeHealth','agreeVersion','createdAt'])
 && str(d,'name',40) && d.name.size() > 0 && d.gender in ['남','여'] && str(d,'birth',10) && str(d,'phone',13)
-&& d.standing in ['','3H','5H','7H'] && d.sitting in ['','3H','5H','7H'] && d.sleeping in ['','5H','7H','9H'] && d.exercise in ['O','X']
+&& d.standing.matches('^(|[1-9]시간|1[0-2]시간)$') && d.sitting.matches('^(|[1-9]시간|1[0-2]시간)$') && d.sleeping.matches('^(|[1-9]시간|1[0-2]시간)$') && d.exercise in ['O','X']
 && str(d,'exerciseType',100) && str(d,'exercisePeriod',50) && str(d,'height',10) && str(d,'weight',10) && str(d,'muscle',10) && str(d,'fat',10)
 && d.pregnancy in ['','O','X','계획有'] && str(d,'pregnancyMonths',20) && str(d,'cycle',30) && str(d,'cramps',2) && d.birthExp in ['','O','X'] && str(d,'birthMonths',20)
 && d.agree == '동의' && d.agreeHealth in ['동의','미동의'] && str(d,'agreeVersion',10) && (d.agreeHealth == '동의' || noHealth(d))
 && str(d,'consultDate',10) && str(d,'teacher',40) && str(d,'createdAt',30)
-&& pick(d,'meals',['Breakfast','Lunch','Dinner','Late-night meal']) && pick(d,'goals',['통증완화','체형교정,유연성증가,근력증가','심폐지구력,체력증진','다이어트'])
+&& pick(d,'goals',['통증완화','체형교정,유연성증가,근력증가','심폐지구력,체력증진','다이어트'])
 && pick(d,'route',['간판','현수막','전단지','SNS','족자','소개']) && pick(d,'delivery',['자연분만','제왕절개']);
 }
 match /members/{id} {
