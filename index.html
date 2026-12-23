@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>코코필라테스 Interview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="test" class="test" hidden>테스트 모드: 이 기기에만 저장됩니다. 실제 회원 정보는 적지 마세요.</p>
+<main class="paper">
+<h1>코코필라테스 Interview</h1>
+<p class="intro">코코필라테스는 고객관리, 회원님의 체형 및 컨디션의 정보 등으로 더 나은 레슨과 서비스를 제공하기 위해 사전 <b>Interview</b>를 진행합니다.<br>알려주신 회원님의 정보는 필라테스 프로그램 구성에만 이용됩니다.</p>
+<form id="form" autocomplete="off" novalidate>
+<section class="basic">
+<div class="line" data-f="name"><label for="name"><i>✔</i>&lt;성명&gt;</label><input id="name" name="name" maxlength="40"></div>
+<div class="line" data-f="gender" role="radiogroup" aria-label="성별"><span class="lab"><i>✔</i>&lt;성별&gt;</span><div class="opts"><label class="ck"><input type="radio" name="gender" value="남">남</label><label class="ck"><input type="radio" name="gender" value="여">여</label></div></div>
+<div class="line" data-f="birth"><label for="birth"><i>✔</i>&lt;생년월일&gt;</label><input id="birth" name="birth" inputmode="numeric" maxlength="10" placeholder="예) 19910115"></div>
+<div class="line" data-f="phone"><label for="phone"><i>✔</i>&lt;연락처&gt;</label><input id="phone" name="phone" type="tel" maxlength="13" placeholder="예) 01012345678"></div>
+</section>
+<section class="box">
+<div class="hours">
+<div role="radiogroup" aria-label="서있는 시간"><h2>Standing hours<span>서있는 시간</span></h2><label class="ck"><input type="radio" name="standing" value="3H">3H</label><label class="ck"><input type="radio" name="standing" value="5H">5H</label><label class="ck"><input type="radio" name="standing" value="7H">7H</label></div>
+<div role="radiogroup" aria-label="앉아있는 시간"><h2>Time to sit down<span>앉아있는 시간</span></h2><label class="ck"><input type="radio" name="sitting" value="3H">3H</label><label class="ck"><input type="radio" name="sitting" value="5H">5H</label><label class="ck"><input type="radio" name="sitting" value="7H">7H</label></div>
+<div role="radiogroup" aria-label="수면시간"><h2>Sleeping hours<span>수면시간</span></h2><label class="ck"><input type="radio" name="sleeping" value="5H">5H</label><label class="ck"><input type="radio" name="sleeping" value="7H">7H</label><label class="ck"><input type="radio" name="sleeping" value="9H">9H</label></div>
+</div>
+<div class="opts meal" role="group" aria-label="식사"><b>Day intake 식사</b><label class="ck"><input type="checkbox" name="meals" value="Breakfast">Breakfast</label><label class="ck"><input type="checkbox" name="meals" value="Lunch">Lunch</label><label class="ck"><input type="checkbox" name="meals" value="Dinner">Dinner</label><label class="ck"><input type="checkbox" name="meals" value="Late-night meal">Late-night meal</label></div>
+</section>
+<div class="cols">
+<div>
+<section data-f="exercise" role="radiogroup" aria-label="운동 경험"><h3>♠ <i>✔</i>운동을 하신 경험이 있으신가요?</h3><div class="opts"><label class="ck"><input type="radio" name="exercise" value="O">O</label><label class="ck"><input type="radio" name="exercise" value="X">X</label></div></section>
+<div class="line"><label for="exerciseType">종류 :</label><input id="exerciseType" name="exerciseType" maxlength="100"></div>
+<div class="line"><label for="exercisePeriod">기간 :</label><input id="exercisePeriod" name="exercisePeriod" maxlength="50"></div>
+<section role="group" aria-label="필라테스 목적"><h3>♠ 필라테스를 하고자 하는 목적이 무엇인가요?</h3>
+<label class="ck wide"><input type="checkbox" name="goals" value="통증완화"><span><i>✔</i>통증완화</span></label>
+<label class="ck wide"><input type="checkbox" name="goals" value="체형교정,유연성증가,근력증가">체형교정,유연성증가,근력증가</label>
+<label class="ck wide"><input type="checkbox" name="goals" value="심폐지구력,체력증진">심폐지구력,체력증진</label>
+<label class="ck wide"><input type="checkbox" name="goals" value="다이어트">다이어트</label></section>
+</div>
+<section class="inbody"><h3>♠ 인바디</h3>
+<div class="line"><label for="height">신장 :</label><input id="height" name="height" inputmode="decimal" maxlength="10"><span>cm</span></div>
+<div class="line"><label for="weight">체중 :</label><input id="weight" name="weight" inputmode="decimal" maxlength="10"><span>kg</span></div>
+<div class="line"><label for="muscle">골격근량 :</label><input id="muscle" name="muscle" inputmode="decimal" maxlength="10"><span>kg</span></div>
+<div class="line"><label for="fat">체지방률 :</label><input id="fat" name="fat" inputmode="decimal" maxlength="10"><span>%</span></div></section>
+</div>
+<div class="opts route" role="group" aria-label="방문 경로"><label class="ck"><input type="checkbox" name="route" value="간판">간판</label><label class="ck"><input type="checkbox" name="route" value="현수막">현수막</label><label class="ck"><input type="checkbox" name="route" value="전단지">전단지</label><label class="ck"><input type="checkbox" name="route" value="SNS">SNS</label><label class="ck"><input type="checkbox" name="route" value="족좌">족좌</label><label class="ck"><input type="checkbox" name="route" value="소개">소개</label></div>
+<fieldset id="female"><legend>※ 여성회원만 체크해주세요.</legend>
+<div class="box fem">
+<div class="opts" role="radiogroup" aria-label="임신"><b>임신</b><label class="ck"><input type="radio" name="pregnancy" value="O">O</label><label class="ck"><input type="radio" name="pregnancy" value="X">X</label><label class="ck"><input type="radio" name="pregnancy" value="계획有">계획有</label></div>
+<div class="line"><label for="pregnancyMonths">개월수</label><input id="pregnancyMonths" name="pregnancyMonths" maxlength="20"></div>
+<div class="line"><label for="cycle">생리주기 :</label><input id="cycle" name="cycle" maxlength="30"></div>
+<div class="line"><label for="cramps">생리통(0~10) :</label><select id="cramps" name="cramps"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div class="opts" role="radiogroup" aria-label="출산"><b>출산</b><label class="ck"><input type="radio" name="birthExp" value="O">O</label><label class="ck"><input type="radio" name="birthExp" value="X">X</label></div>
+<div class="line"><label for="birthMonths">개월수</label><input id="birthMonths" name="birthMonths" maxlength="20"></div>
+<div class="opts" role="group" aria-label="분만 방법"><label class="ck"><input type="checkbox" name="delivery" value="자연분만">자연분만</label><label class="ck"><input type="checkbox" name="delivery" value="제왕절개">제왕절개</label></div>
+</div></fieldset>
+<div class="sign" data-f="date"><input id="month" name="month" inputmode="numeric" maxlength="2" aria-label="월"><span>월</span><input id="day" name="day" inputmode="numeric" maxlength="2" aria-label="일"><span>일</span><label for="teacher">상담강사 :</label><input id="teacher" name="teacher" maxlength="40"></div>
+<p id="msg" class="msg" role="alert"></p>
+<button id="save" class="main" type="submit" disabled>저장</button>
+</form>
+</main>
+<dialog id="done"><h2>저장되었습니다</h2><p>작성해주셔서 감사합니다.</p><button id="doneClose" class="main" type="button">확인</button></dialog>
+<script type="module" src="form.js"></script>
+</body>
+</html>
