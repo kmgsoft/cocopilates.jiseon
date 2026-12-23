@@ -19,7 +19,7 @@ return d.keys().hasOnly(['name','gender','birth','phone','standing','sitting','s
 && d.agree == '동의' && d.agreeHealth in ['동의','미동의'] && str(d,'agreeVersion',10) && (d.agreeHealth == '동의' || noHealth(d))
 && str(d,'consultDate',10) && str(d,'teacher',40) && str(d,'createdAt',30)
 && pick(d,'meals',['Breakfast','Lunch','Dinner','Late-night meal']) && pick(d,'goals',['통증완화','체형교정,유연성증가,근력증가','심폐지구력,체력증진','다이어트'])
-&& pick(d,'route',['간판','현수막','전단지','SNS','족좌','소개']) && pick(d,'delivery',['자연분만','제왕절개']);
+&& pick(d,'route',['간판','현수막','전단지','SNS','족자','소개']) && pick(d,'delivery',['자연분만','제왕절개']);
 }
 match /members/{id} {
 allow read, delete: if isAdmin();
