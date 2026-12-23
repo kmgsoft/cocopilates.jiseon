@@ -1,20 +1,27 @@
 import {FIELDS,toText,toKst} from './fields.js';
 import {isLive,listMembers,deleteMember,watchLogin,login,logout} from './store.js';
 const $=i=>document.getElementById(i);
-let members=[], current=null, armed=false, session=0;
+let members=[], current=null, armed=false, session=0, oldOnly=false, noticed=false;
 // 글자만 담은 화면 요소 생성 (입력값이 코드로 실행되지 않게 함)
 function el(tag,text,cls){ const n=document.createElement(tag); if(text!=null) n.textContent=text; if(cls) n.className=cls; return n; }
-// 이름·연락처 검색 결과
+// 서류를 쓴 지 1년이 지났는지 확인
+function isOld(m){ const d=new Date(m.createdAt); d.setFullYear(d.getFullYear()+1); return d<=new Date(); }
+// 이름·연락처 검색 결과 (1년 지난 서류만 보기 포함)
 function filtered(){
 const q=$('q').value.trim().toLowerCase(), n=q.replace(/\D/g,'');
-return members.filter(m=>!q||toText(m.name).toLowerCase().includes(q)||(n&&toText(m.phone).replace(/\D/g,'').includes(n)));
+return members.filter(m=>(!oldOnly||isOld(m))&&(!q||toText(m.name).toLowerCase().includes(q)||(n&&toText(m.phone).replace(/\D/g,'').includes(n))));
 }
 // 회원 목록 그리기
 function draw(){
 const rows=filtered(); $('count').textContent=`${rows.length}명`; $('xlsx').disabled=!rows.length;
+$('old').textContent=oldOnly?'전체 회원 보기':`1년 지난 서류 보기 (${members.filter(isOld).length}명)`; $('old').setAttribute('aria-pressed',oldOnly);
 $('list').replaceChildren(...rows.map(m=>{ const b=el('button',null,'row'); b.type='button'; b.append(el('strong',toText(m.name)),el('span',toText(m.phone)),el('span',toText(m.goals)||'목적 미선택','goal'),el('time',toKst(m.createdAt))); b.onclick=()=>open(m); return b; }));
-$('empty').hidden=!!rows.length; $('empty').textContent=members.length?'검색 결과가 없습니다.':'아직 저장된 서류가 없습니다.';
+$('empty').hidden=!!rows.length; $('empty').textContent=members.length?(oldOnly&&!$('q').value.trim()?'1년 지난 서류가 없습니다.':'검색 결과가 없습니다.'):'아직 저장된 서류가 없습니다.';
 }
+// 1년 지난 서류만 보기와 전체 보기를 전환
+function showOld(on){ oldOnly=on; $('q').value=''; draw(); scrollTo(0,0); }
+// 로그인하고 처음 목록을 불러왔을 때 1년 지난 서류가 있으면 알림을 띄움
+function notifyOld(){ if(noticed) return; noticed=true; const n=members.filter(isOld).length; if(!n) return; $('nText').textContent=`${n}명의 서류가 쓴 지 1년이 지났습니다. 그만둔 회원이면 삭제해주세요.`; $('notice').showModal(); }
 // 회원 한 명의 서류 상세 보기
 function open(m){
 current=m; disarm(); $('dName').textContent=toText(m.name);
@@ -34,7 +41,7 @@ finally{ $('del').disabled=false; }
 // 목록 새로 불러오기 (그 사이 로그아웃했으면 결과를 버림)
 async function refresh(){
 const s=session; $('msg').textContent='불러오는 중…'; $('reload').disabled=true;
-try{ const r=await listMembers(); if(s!==session) return; members=r; $('msg').textContent=''; draw(); }
+try{ const r=await listMembers(); if(s!==session) return; members=r; $('msg').textContent=''; draw(); notifyOld(); }
 catch(e){ if(s!==session) return; console.error(e); $('msg').textContent=/permission/.test(e?.code||'')?'이 구글 계정은 관리자로 등록되어 있지 않습니다.':'불러오지 못했습니다. 인터넷을 확인하고 새로고침을 누르세요.'; }
 finally{ $('reload').disabled=false; }
 }
@@ -49,12 +56,13 @@ XLSX.writeFile(wb,`코코필라테스_회원_${d.getFullYear()}${String(d.getMon
 }
 // 로그인 상태에 맞춰 화면 전환, 로그아웃하면 회원 정보를 화면에서 지움
 function onLogin(user){
-session++; members=[]; current=null; $('q').value=''; $('list').replaceChildren(); $('dBody').replaceChildren(); $('dName').textContent=''; if($('detail').open) $('detail').close();
+session++; members=[]; current=null; oldOnly=noticed=false; if($('notice').open) $('notice').close(); $('q').value=''; $('list').replaceChildren(); $('dBody').replaceChildren(); $('dName').textContent=''; if($('detail').open) $('detail').close();
 $('login').hidden=!!user; $('panel').hidden=!user; $('who').textContent=user?.email||''; if(user) refresh();
 }
 // 구글 로그인 창 열기
 async function doLogin(){ $('lMsg').textContent=''; try{ await login(); }catch(e){ console.error(e); $('lMsg').textContent='로그인하지 못했습니다. 다시 눌러주세요.'; } }
 $('q').addEventListener('input',draw); $('reload').onclick=refresh; $('xlsx').onclick=exportXlsx; $('del').onclick=remove;
 $('close').onclick=()=>$('detail').close(); $('loginBtn').onclick=doLogin; $('logout').onclick=()=>logout().catch(console.error);
+$('old').onclick=()=>showOld(!oldOnly); $('nShow').onclick=()=>{ $('notice').close(); showOld(true); }; $('nLater').onclick=()=>$('notice').close();
 $('test').hidden=isLive; $('logout').hidden=!isLive;
 watchLogin(onLogin).catch(e=>{ console.error(e); $('login').hidden=false; $('lMsg').textContent='서버에 연결하지 못했습니다. 인터넷을 확인하고 페이지를 다시 여세요.'; });
