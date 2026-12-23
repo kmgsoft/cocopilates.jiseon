@@ -66,6 +66,6 @@ body{font-size:17px;background:#fff}.paper{margin:0;padding:22px 16px 32px;borde
 .fem{grid-template-columns:1fr}.fem>:last-child{grid-column:auto}.fem .opts{gap:6px}.fem .ck{padding:8px 6px}
 .agree{padding:18px 14px}.agree dl{grid-template-columns:4.6em 1fr}
 .sign{flex-wrap:wrap}.sign label{flex-basis:100%;margin:8px 0 0}.sign #teacher{flex:1 1 100%}
-.bar button{flex:1;padding:0 10px;white-space:nowrap}.small button{flex:none}.bar .del{white-space:normal}.row{grid-template-columns:1fr auto;gap:2px 12px}.row time{grid-column:1/3;grid-row:2}.row .goal{grid-column:1/3;grid-row:3}
+.bar input{flex-basis:100%}.bar button{flex:1 0 auto;padding:0 10px;white-space:nowrap}.small button{flex:none}.bar .del{flex-shrink:1;white-space:normal}.row{grid-template-columns:1fr auto;gap:2px 12px}.row time{grid-column:1/3;grid-row:2}.row .goal{grid-column:1/3;grid-row:3}
 dialog{padding:22px 18px}#detail dl{grid-template-columns:7.5em 1fr}
 }
