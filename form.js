@@ -1,7 +1,7 @@
-import {FIELDS} from './fields.js';
+import {FIELDS,HEALTH,AGREE_VERSION} from './fields.js';
 import {saveMember,isLive} from './store.js';
 const form=document.getElementById('form'), msg=document.getElementById('msg'), btn=document.getElementById('save'), done=document.getElementById('done');
-const REQUIRED=['name','gender','birth','phone','exercise'];
+const REQUIRED=['name','gender','birth','phone','exercise','agree','agreeHealth'];
 let id='', createdAt='', dirty=false, saving=false, doneTimer=0;
 // 중복되지 않는 회원 서류 번호 생성
 function newId(){ return [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''); }
@@ -10,10 +10,13 @@ function reset(){
 form.reset(); id=newId(); createdAt=''; dirty=false; msg.textContent='';
 form.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
 const d=new Date(); form.elements.month.value=d.getMonth()+1; form.elements.day.value=d.getDate();
-syncFemale(); scrollTo(0,0);
+syncLocks(); scrollTo(0,0);
 }
-// 성별이 남이면 여성회원 칸을 잠금
-function syncFemale(){ document.getElementById('female').disabled = form.elements.gender.value==='남'; }
+// 남성이면 여성회원 칸을, 건강정보 미동의면 건강정보 칸을 잠금
+function syncLocks(){
+const no=form.elements.agreeHealth.value==='미동의';
+document.getElementById('female').disabled = no||form.elements.gender.value==='남'; document.getElementById('inbody').disabled = document.getElementById('pain').disabled = no;
+}
 // 연락처에 하이픈을 자동으로 넣음
 function formatPhone(v){
 const n=v.replace(/\D/g,'').slice(0,11);
@@ -26,22 +29,26 @@ function formatBirth(v){ const n=v.replace(/\D/g,'').slice(0,8); return n.length
 function realDate(y,m,d){ const t=new Date(y,m-1,d); return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d; }
 // 생년월일이 1900년 이후이고 미래가 아닌지 확인
 function validBirth(v){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if(!m) return false; const [y,mo,d]=m.slice(1).map(Number); return y>=1900&&realDate(y,mo,d)&&new Date(y,mo-1,d)<=new Date(); }
+// 만 14세 미만인지 확인
+function underAge(v){ const [y,m,d]=v.split('-').map(Number); return new Date(y+14,m-1,d)>new Date(); }
 // 상담한 달·일에 연도를 붙임 (1월에 적은 12월 날짜는 작년으로 처리)
 function consultDate(m,d){
 if(!m&&!d) return ''; const now=new Date(), mo=Number(m), da=Number(d); let y=now.getFullYear();
 if(new Date(y,mo-1,da)-now>31*864e5) y--;
 return realDate(y,mo,da)?`${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`:null;
 }
-// 화면 입력을 저장할 데이터로 모음 (남성이면 여성회원 항목은 빈 값)
+// 화면 입력을 저장할 데이터로 모음 (남성이면 여성회원 항목, 건강정보 미동의면 건강 항목은 빈 값)
 function collect(){
-const f=new FormData(form), male=f.get('gender')==='남', out={};
-for(const {key,multi,female} of FIELDS){ if(key==='consultDate') continue; const skip=female&&male; out[key]=multi?(skip?[]:f.getAll(key)):(skip?'':String(f.get(key)??'').trim()); }
+const f=new FormData(form), male=f.get('gender')==='남', no=f.get('agreeHealth')!=='동의', out={};
+for(const {key,multi,female} of FIELDS){ if(key==='consultDate') continue; const skip=(female&&male)||(no&&HEALTH.includes(key)); out[key]=multi?(skip?[]:f.getAll(key)):(skip?'':String(f.get(key)??'').trim()); }
+if(no) out.goals=out.goals.filter(g=>g!=='통증완화'); out.agreeVersion=AGREE_VERSION;
 out.consultDate=consultDate(f.get('month'),f.get('day')); return out;
 }
 // 잘못 적은 항목을 표시하고 첫 번째 위치로 이동
 function validate(data){
-const bad=REQUIRED.filter(k=>!data[k]).map(k=>[k,'✔ 표시된 항목을 모두 적어주세요.']);
+const need={agree:'개인정보 수집·이용에 동의해주세요.',agreeHealth:'건강정보 동의 여부를 선택해주세요.'}, bad=REQUIRED.filter(k=>!data[k]).map(k=>[k,need[k]||'✔ 표시된 항목을 모두 적어주세요.']);
 if(data.birth&&!validBirth(data.birth)) bad.push(['birth','생년월일을 8자리로 확인해주세요. 예) 19910115']);
+else if(data.birth&&underAge(data.birth)) bad.push(['birth','만 14세 미만은 보호자 동의가 필요합니다. 강사에게 말씀해주세요.']);
 if(data.phone&&!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(data.phone)) bad.push(['phone','연락처를 확인해주세요.']);
 if(data.consultDate===null) bad.push(['date','상담 날짜를 확인해주세요.']);
 form.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
@@ -68,7 +75,7 @@ function closeDone(){ clearTimeout(doneTimer); if(done.open) done.close(); }
 // 숫자만 적는 칸의 입력을 정리
 function onInput({target:t}){
 dirty=true; t.closest?.('.bad')?.classList.remove('bad');
-if(t.name==='gender') syncFemale();
+if(t.name==='gender'||t.name==='agreeHealth') syncLocks();
 if(t.selectionStart!==t.value.length&&(t.name==='phone'||t.name==='birth')) return;
 if(t.name==='phone') t.value=formatPhone(t.value);
 if(t.name==='birth') t.value=formatBirth(t.value);

@@ -33,16 +33,16 @@
 <div class="line"><label for="exerciseType">종류 :</label><input id="exerciseType" name="exerciseType" maxlength="100"></div>
 <div class="line"><label for="exercisePeriod">기간 :</label><input id="exercisePeriod" name="exercisePeriod" maxlength="50"></div>
 <section role="group" aria-label="필라테스 목적"><h3>♠ 필라테스를 하고자 하는 목적이 무엇인가요?</h3>
-<label class="ck wide"><input type="checkbox" name="goals" value="통증완화"><span><i>✔</i>통증완화</span></label>
+<label class="ck wide"><input id="pain" type="checkbox" name="goals" value="통증완화"><span><i>✔</i>통증완화</span></label>
 <label class="ck wide"><input type="checkbox" name="goals" value="체형교정,유연성증가,근력증가">체형교정,유연성증가,근력증가</label>
 <label class="ck wide"><input type="checkbox" name="goals" value="심폐지구력,체력증진">심폐지구력,체력증진</label>
 <label class="ck wide"><input type="checkbox" name="goals" value="다이어트">다이어트</label></section>
 </div>
-<section class="inbody"><h3>♠ 인바디</h3>
+<fieldset id="inbody" class="inbody"><h3>♠ 인바디</h3>
 <div class="line"><label for="height">신장 :</label><input id="height" name="height" inputmode="decimal" maxlength="10"><span>cm</span></div>
 <div class="line"><label for="weight">체중 :</label><input id="weight" name="weight" inputmode="decimal" maxlength="10"><span>kg</span></div>
 <div class="line"><label for="muscle">골격근량 :</label><input id="muscle" name="muscle" inputmode="decimal" maxlength="10"><span>kg</span></div>
-<div class="line"><label for="fat">체지방률 :</label><input id="fat" name="fat" inputmode="decimal" maxlength="10"><span>%</span></div></section>
+<div class="line"><label for="fat">체지방률 :</label><input id="fat" name="fat" inputmode="decimal" maxlength="10"><span>%</span></div></fieldset>
 </div>
 <div class="opts route" role="group" aria-label="방문 경로"><label class="ck"><input type="checkbox" name="route" value="간판">간판</label><label class="ck"><input type="checkbox" name="route" value="현수막">현수막</label><label class="ck"><input type="checkbox" name="route" value="전단지">전단지</label><label class="ck"><input type="checkbox" name="route" value="SNS">SNS</label><label class="ck"><input type="checkbox" name="route" value="족좌">족좌</label><label class="ck"><input type="checkbox" name="route" value="소개">소개</label></div>
 <fieldset id="female"><legend>※ 여성회원만 체크해주세요.</legend>
@@ -55,6 +55,14 @@
 <div class="line"><label for="birthMonths">개월수</label><input id="birthMonths" name="birthMonths" maxlength="20"></div>
 <div class="opts" role="group" aria-label="분만 방법"><label class="ck"><input type="checkbox" name="delivery" value="자연분만">자연분만</label><label class="ck"><input type="checkbox" name="delivery" value="제왕절개">제왕절개</label></div>
 </div></fieldset>
+<section class="agree" data-f="agree"><h3>[필수] 개인정보 수집·이용 동의</h3>
+<dl><dt>수집하는 곳</dt><dd>코코필라테스</dd><dt>목적</dt><dd>회원 상담 및 관리, 필라테스 프로그램 구성</dd><dt>항목</dt><dd>성명, 성별, 생년월일, 연락처, 생활 시간(서있는·앉아있는·수면), 식사, 운동 경험, 운동 목적, 방문 경로, 상담일, 상담강사</dd><dt>보유 기간</dt><dd class="key">마지막 이용일부터 1년까지 보관 후 파기 (삭제를 요청하시면 바로 파기)</dd></dl>
+<p>동의를 거부할 수 있습니다. 다만 거부하시면 상담 서류를 등록할 수 없습니다.</p>
+<label class="ck"><input type="checkbox" name="agree" value="동의">위 내용에 동의합니다</label></section>
+<section class="agree" data-f="agreeHealth" role="radiogroup" aria-label="건강정보 동의"><h3>[선택] 민감정보(건강정보) 수집·이용 동의</h3>
+<dl><dt>목적</dt><dd>몸 상태에 맞는 안전한 운동 프로그램 구성</dd><dt>항목</dt><dd class="key">민감정보: 통증 관련 운동 목적(통증완화), 인바디(신장·체중·골격근량·체지방률), 임신·출산·분만 방법·생리주기·생리통</dd><dt>보유 기간</dt><dd class="key">마지막 이용일부터 1년까지 보관 후 파기 (삭제를 요청하시면 바로 파기)</dd></dl>
+<p>동의를 거부할 수 있으며, 거부하셔도 등록과 수업 이용에는 제한이 없습니다. 거부하시면 위 항목은 저장되지 않습니다.</p>
+<div class="opts"><label class="ck"><input type="radio" name="agreeHealth" value="동의">동의합니다</label><label class="ck"><input type="radio" name="agreeHealth" value="미동의">동의하지 않습니다</label></div></section>
 <div class="sign" data-f="date"><input id="month" name="month" inputmode="numeric" maxlength="2" aria-label="월"><span>월</span><input id="day" name="day" inputmode="numeric" maxlength="2" aria-label="일"><span>일</span><label for="teacher">상담강사 :</label><input id="teacher" name="teacher" maxlength="40"></div>
 <p id="msg" class="msg" role="alert"></p>
 <button id="save" class="main" type="submit" disabled>저장</button>
