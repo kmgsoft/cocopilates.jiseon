@@ -1,7 +1,7 @@
 import {FIELDS,HEALTH,AGREE_VERSION} from './fields.js';
 import {saveMember,isLive} from './store.js';
 const form=document.getElementById('form'), msg=document.getElementById('msg'), btn=document.getElementById('save'), done=document.getElementById('done');
-const REQUIRED=['name','gender','birth','phone','exercise','agree','agreeHealth'];
+const REQUIRED=['name','gender','phone','agree','agreeHealth'];
 let id='', createdAt='', dirty=false, saving=false, doneTimer=0;
 // 중복되지 않는 회원 서류 번호 생성
 function newId(){ return [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join(''); }
@@ -37,16 +37,19 @@ if(!m&&!d) return ''; const now=new Date(), mo=Number(m), da=Number(d); let y=no
 if(new Date(y,mo-1,da)-now>31*864e5) y--;
 return realDate(y,mo,da)?`${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`:null;
 }
+// 건강정보 항목을 하나라도 적었는지 확인
+function hasHealth(f){ return f.getAll('goals').includes('통증완화')||HEALTH.some(k=>f.getAll(k).some(v=>v.trim())); }
 // 화면 입력을 저장할 데이터로 모음 (남성이면 여성회원 항목, 건강정보 미동의면 건강 항목은 빈 값)
 function collect(){
 const f=new FormData(form), male=f.get('gender')==='남', no=f.get('agreeHealth')!=='동의', out={};
 for(const {key,multi,female} of FIELDS){ if(key==='consultDate') continue; const skip=(female&&male)||(no&&HEALTH.includes(key)); out[key]=multi?(skip?[]:f.getAll(key)):(skip?'':String(f.get(key)??'').trim()); }
 if(no) out.goals=out.goals.filter(g=>g!=='통증완화'); out.agreeVersion=AGREE_VERSION;
+if(!out.agreeHealth&&!hasHealth(f)) out.agreeHealth='미동의';
 out.consultDate=consultDate(f.get('month'),f.get('day')); return out;
 }
 // 잘못 적은 항목을 표시하고 첫 번째 위치로 이동
 function validate(data){
-const need={agree:'개인정보 수집·이용에 동의해주세요.',agreeHealth:'건강정보 동의 여부를 선택해주세요.'}, bad=REQUIRED.filter(k=>!data[k]).map(k=>[k,need[k]||'✔ 표시된 항목을 모두 적어주세요.']);
+const need={agree:'개인정보 수집·이용에 동의해주세요.',agreeHealth:'건강 관련 항목을 적으셨습니다. 건강정보 동의 여부를 선택해주세요.'}, bad=REQUIRED.filter(k=>!data[k]).map(k=>[k,need[k]||'✔ 표시된 항목을 모두 적어주세요.']);
 if(data.birth&&!validBirth(data.birth)) bad.push(['birth','생년월일을 8자리로 확인해주세요. 예) 19910115']);
 else if(data.birth&&underAge(data.birth)) bad.push(['birth','만 14세 미만은 보호자 동의가 필요합니다. 강사에게 말씀해주세요.']);
 if(data.phone&&!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(data.phone)) bad.push(['phone','연락처를 확인해주세요.']);
