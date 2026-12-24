@@ -1,4 +1,4 @@
-import {FIELDS,toText,toKst} from './fields.js';
+import {FIELDS,GUARDIAN,toText,toKst} from './fields.js';
 import {isLive,listMembers,deleteMember,watchLogin,login,logout} from './store.js';
 const $=i=>document.getElementById(i);
 let members=[], current=null, armed=false, session=0, oldOnly=false, noticed=false;
@@ -22,10 +22,15 @@ $('empty').hidden=!!rows.length; $('empty').textContent=members.length?(oldOnly&
 function showOld(on){ oldOnly=on; $('q').value=''; draw(); scrollTo(0,0); }
 // 로그인하고 처음 목록을 불러왔을 때 1년 지난 서류가 있으면 알림을 띄움
 function notifyOld(){ if(noticed) return; noticed=true; const n=members.filter(isOld).length; if(!n) return; $('nText').textContent=`${n}명의 서류가 쓴 지 1년이 지났습니다. 그만둔 회원이면 삭제해주세요.`; $('notice').showModal(); }
+// 보호자 서명 이미지 (PNG 그림 데이터만 표시)
+function signView(v){
+if(!v) return []; const d=el('dd'); if(/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(v)){ const i=el('img',null,'signimg'); i.alt='보호자 서명'; i.src=v; d.append(i); } else d.textContent='서명을 표시할 수 없습니다.';
+return [el('dt','보호자 서명'),d];
+}
 // 회원 한 명의 서류 상세 보기
 function open(m){
 current=m; disarm(); $('dName').textContent=toText(m.name);
-$('dBody').replaceChildren(...FIELDS.filter(f=>f.key!=='name'&&!(f.female&&m.gender==='남')).flatMap(f=>[el('dt',f.label),el('dd',toText(m[f.key])||'-')]),el('dt','저장 시각'),el('dd',toKst(m.createdAt)));
+$('dBody').replaceChildren(...FIELDS.filter(f=>f.key!=='name'&&!(f.female&&m.gender==='남')&&!(GUARDIAN.includes(f.key)&&!m[f.key])).flatMap(f=>[el('dt',f.label),el('dd',toText(m[f.key])||'-')]),...signView(m.guardianSign),el('dt','저장 시각'),el('dd',toKst(m.createdAt)));
 $('detail').showModal();
 }
 // 삭제 버튼을 처음 상태로 되돌림
