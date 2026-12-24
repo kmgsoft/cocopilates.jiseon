@@ -29,8 +29,6 @@ function formatBirth(v){ const n=v.replace(/\D/g,'').slice(0,8); return n.length
 function realDate(y,m,d){ const t=new Date(y,m-1,d); return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d; }
 // 생년월일이 1900년 이후이고 미래가 아닌지 확인
 function validBirth(v){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if(!m) return false; const [y,mo,d]=m.slice(1).map(Number); return y>=1900&&realDate(y,mo,d)&&new Date(y,mo-1,d)<=new Date(); }
-// 만 14세 미만인지 확인
-function underAge(v){ const [y,m,d]=v.split('-').map(Number); return new Date(y+14,m-1,d)>new Date(); }
 // 상담한 달·일에 연도를 붙임 (1월에 적은 12월 날짜는 작년으로 처리)
 function consultDate(m,d){
 if(!m&&!d) return ''; const now=new Date(), mo=Number(m), da=Number(d); let y=now.getFullYear();
@@ -51,7 +49,6 @@ out.consultDate=consultDate(f.get('month'),f.get('day')); return out;
 function validate(data){
 const need={agree:'개인정보 수집·이용에 동의해주세요.',agreeHealth:'건강 관련 항목을 적으셨습니다. 건강정보 동의 여부를 선택해주세요.'}, bad=REQUIRED.filter(k=>!data[k]).map(k=>[k,need[k]||'✔ 표시된 항목을 모두 적어주세요.']);
 if(data.birth&&!validBirth(data.birth)) bad.push(['birth','생년월일을 8자리로 확인해주세요. 예) 19910115']);
-else if(data.birth&&underAge(data.birth)) bad.push(['birth','만 14세 미만은 보호자 동의가 필요합니다. 강사에게 말씀해주세요.']);
 if(data.phone&&!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(data.phone)) bad.push(['phone','연락처를 확인해주세요.']);
 if(data.consultDate===null) bad.push(['date','상담 날짜를 확인해주세요.']);
 form.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));

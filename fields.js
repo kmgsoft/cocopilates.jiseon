@@ -11,7 +11,7 @@ export const FIELDS = [
 // 건강정보 동의가 있어야 저장하는 항목
 export const HEALTH = ['height','weight','muscle','fat','pregnancy','pregnancyMonths','cycle','cramps','birthExp','birthMonths','delivery'];
 // 동의서 문구를 바꾸면 이 날짜도 함께 변경
-export const AGREE_VERSION = '2026-12-24';
+export const AGREE_VERSION = '261224-2';
 // 값 하나를 화면·엑셀에 표시할 글자로 변환
 export const toText = v => Array.isArray(v) ? v.join(', ') : String(v ?? '');
 // 저장 시각을 한국 시간 글자로 변환
