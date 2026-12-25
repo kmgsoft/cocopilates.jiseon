@@ -13,11 +13,11 @@ for(const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed',b.v
 }
 // 진행 중인 인식을 취소
 function stop(){ clearTimeout(timer); ask?.abort(); ask=null; }
-// 필기창을 비우고 처음 상태로 되돌림 (다크 모드에서도 글씨가 보이게 흰 바탕을 직접 칠함)
+// 필기창을 비우고 처음 상태로 되돌림 (글씨는 검은 바탕·흰 바탕 어디서나 보이는 밝은 파란색)
 function clearPad(){
 stop(); ink=[]; stroke=pid=null; picked=''; ok.disabled=true; list.replaceChildren(); info.textContent='아래 칸에 손가락으로 크게 써주세요.';
 const r=pad.getBoundingClientRect(), d=devicePixelRatio||1; width=r.width; pad.width=Math.round(r.width*d); pad.height=Math.round(r.height*d);
-ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height); ctx.setTransform(d,0,0,d,0,0); ctx.strokeStyle='#1d1f2b'; ctx.lineWidth=5; ctx.lineCap=ctx.lineJoin='round';
+ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height); ctx.setTransform(d,0,0,d,0,0); ctx.strokeStyle='#2f7bff'; ctx.lineWidth=8; ctx.lineCap=ctx.lineJoin='round';
 }
 // 뒤로 가기가 홈페이지를 나가지 않고 필기창만 닫도록 방문 기록을 한 칸 만들어 둠 (이미 있으면 다시 씀)
 function holdBack(){ try{ if(!history.state?.pen) history.pushState({pen:true},''); }catch(e){ console.error(e); } }
