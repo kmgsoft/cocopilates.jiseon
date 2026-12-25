@@ -19,8 +19,10 @@ stop(); ink=[]; stroke=pid=null; picked=''; ok.disabled=true; list.replaceChildr
 const r=pad.getBoundingClientRect(), d=devicePixelRatio||1; width=r.width; pad.width=Math.round(r.width*d); pad.height=Math.round(r.height*d);
 ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height); ctx.setTransform(d,0,0,d,0,0); ctx.strokeStyle='#1d1f2b'; ctx.lineWidth=5; ctx.lineCap=ctx.lineJoin='round';
 }
+// 뒤로 가기가 홈페이지를 나가지 않고 필기창만 닫도록 방문 기록을 한 칸 만들어 둠 (이미 있으면 다시 씀)
+function holdBack(){ try{ if(!history.state?.pen) history.pushState({pen:true},''); }catch(e){ console.error(e); } }
 // 누른 칸의 필기창을 띄움
-function open(el){ target=el; $('penTitle').textContent=el.name==='teacher'?'상담강사':el.labels[0].textContent.replace(/[✔<>:]/g,'').trim(); box.showModal(); clearPad(); }
+function open(el){ target=el; $('penTitle').textContent=el.name==='teacher'?'상담강사':el.labels[0].textContent.replace(/[✔<>:]/g,'').trim(); box.showModal(); clearPad(); holdBack(); }
 // 필기창 안의 손가락 위치
 function point(e){ const r=pad.getBoundingClientRect(); return [Math.round(e.clientX-r.left),Math.round(e.clientY-r.top)]; }
 // 획 시작 (손가락 하나만 인식)
@@ -68,5 +70,6 @@ form.addEventListener('click',e=>{ if(mode==='pen'&&FIELDS.includes(e.target.nam
 pad.addEventListener('pointerdown',down); pad.addEventListener('pointermove',move); pad.addEventListener('pointerup',up); pad.addEventListener('pointercancel',up);
 $('penClear').addEventListener('click',clearPad); $('penKey').addEventListener('click',toKeyboard); $('penClose').addEventListener('click',()=>box.close()); ok.addEventListener('click',accept);
 box.addEventListener('close',()=>{ stop(); ink=[]; target=null; });
+addEventListener('popstate',()=>{ if(box.open) box.close(); });
 addEventListener('resize',()=>{ if(box.open&&Math.abs(pad.clientWidth-width)>2) clearPad(); });
 }
